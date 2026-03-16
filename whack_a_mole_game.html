@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Whack A Mole Game</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    background:linear-gradient(135deg,#84fab0,#8fd3f4);
+}
+
+h1{
+    margin-top:20px;
+}
+
+.grid{
+    width:330px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(3,100px);
+    gap:10px;
+}
+
+.hole{
+    width:100px;
+    height:100px;
+    background:#444;
+    border-radius:50%;
+    position:relative;
+    cursor:pointer;
+}
+
+.mole{
+    background:brown;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Whack A Mole</h1>
+<h2>Score: <span id="score">0</span></h2>
+<h2>Time: <span id="time">30</span></h2>
+
+<div class="grid">
+<div class="hole"></div>
+<div class="hole"></div>
+<div class="hole"></div>
+<div class="hole"></div>
+<div class="hole"></div>
+<div class="hole"></div>
+<div class="hole"></div>
+<div class="hole"></div>
+<div class="hole"></div>
+</div>
+
+<script>
+
+const holes = document.querySelectorAll(".hole")
+const scoreDisplay = document.getElementById("score")
+const timeDisplay = document.getElementById("time")
+
+let score = 0
+let time = 30
+let currentHole = null
+
+function randomHole(){
+    holes.forEach(hole => hole.classList.remove("mole"))
+
+    let index = Math.floor(Math.random()*holes.length)
+    holes[index].classList.add("mole")
+    currentHole = holes[index]
+}
+
+holes.forEach(hole=>{
+    hole.addEventListener("click",()=>{
+        if(hole === currentHole){
+            score++
+            scoreDisplay.innerText = score
+            hole.classList.remove("mole")
+        }
+    })
+})
+
+function countdown(){
+    time--
+    timeDisplay.innerText = time
+
+    if(time === 0){
+        alert("Game Over! Score: " + score)
+        location.reload()
+    }
+}
+
+setInterval(randomHole,800)
+setInterval(countdown,1000)
+
+</script>
+
+</body>
+</html>
